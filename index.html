@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Steganografi: Seni Menyembunyikan Informasi di Balik Media Digital</title>
+  <link rel="stylesheet" href="style.css?v=1.2">
+</head>
+<body>
+  <!-- Decorative background elements -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Main Presentation Container -->
+  <main class="presentation-container">
+    <div class="slide-window" id="slideWindow">
+
+      <!-- SLIDE 1: Cover -->
+      <section class="slide active title-slide" id="slide-1">
+        <div class="slide-category">Keamanan Informasi</div>
+        <h1>Steganografi: Seni Menyembunyikan Informasi</h1>
+        <p>Eksplorasi mendalam mengenai teori, sejarah, taksonomi media, steganalisis, dan demonstrasi interaktif teknik penyembunyian data digital.</p>
+        <button class="start-btn" onclick="nextSlide()">Mulai Presentasi</button>
+      </section>
+
+      <!-- SLIDE 2: Pengantar & Sejarah -->
+      <section class="slide" id="slide-2">
+        <div class="slide-header">
+          <div class="slide-category">Pengantar & Sejarah</div>
+          <h2 class="slide-title">Apa Itu Steganografi?</h2>
+        </div>
+        <div class="slide-content">
+          <div class="slide-text">
+            <p>Steganografi berasal dari kata Yunani <strong>steganós</strong> (tersembunyi/terlindungi) dan <strong>graphein</strong> (menulis). Berbeda dengan kriptografi yang membuat isi pesan tidak terbaca, steganografi bertujuan <strong>menyembunyikan keberadaan pesan</strong> itu sendiri.</p>
+            <ul class="bullet-list">
+              <li><strong>Sejarah Klasik:</strong> Histiaeus mencukur rambut budaknya, menulis pesan di kulit kepalanya, lalu membiarkan rambutnya tumbuh sebelum mengirimkannya melewati garis musuh.</li>
+              <li><strong>Tablet Lilin Demaratus:</strong> Mengikis lilin dari tablet kayu, menulis peringatan di atas kayunya, lalu melapisi kembali dengan lilin untuk mengelabui penjaga Persia.</li>
+              <li><strong>Masalah Tawanan Simmons:</strong> Analogi keamanan steganografi di mana dua tawanan ingin menyusun rencana pelarian melalui sipir penjara yang memeriksa seluruh pesan mereka.</li>
+            </ul>
+          </div>
+          <div class="interactive-card cyber-glow-purple" style="justify-content: center; gap: 1rem;">
+            <h3 style="color: var(--accent-purple); font-weight: 600;">Steganografi vs Kriptografi</h3>
+            <p style="font-size: 1rem; color: var(--text-secondary); line-height: 1.5;">
+              Jika sebuah pesan **dienkripsi** (Kriptografi), sipir penjara akan curiga karena pesan tersebut tampak seperti kode acak tak terbaca, lalu memblokirnya.<br><br>
+              Jika pesan **disembunyikan** (Steganografi) di dalam surat cinta biasa, sipir tidak akan curiga karena surat tersebut tampak normal dari luar.
+            </p>
+            <div style="background: rgba(0,0,0,0.3); border-left: 3px solid var(--accent-purple); padding: 0.8rem; border-radius: 4px; font-family: var(--font-mono); font-size: 0.85rem; color: #a5b4fc;">
+              "Kriptografi mencegah musuh membaca pesan. Steganografi mencegah musuh mengetahui adanya pesan."
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Jenis-Jenis Steganografi -->
+      <section class="slide" id="slide-3">
+        <div class="slide-header">
+          <div class="slide-category">Taksonomi Media</div>
+          <h2 class="slide-title">Jenis-Jenis Steganografi Digital</h2>
+        </div>
+        <div class="slide-content">
+          <div class="slide-text">
+            <p>Di dunia digital, informasi rahasia dapat disisipkan ke dalam berbagai jenis berkas penampung (*cover object*) dengan memanfaatkan redundansi data:</p>
+            <ul class="bullet-list">
+              <li><strong>Steganografi Teks:</strong> Menyembunyikan bit data menggunakan spasi ganda, tanda baca khusus, atau karakter Unicode tak terlihat.</li>
+              <li><strong>Steganografi Gambar:</strong> Mengubah nilai piksel (bit LSB) atau menyisipkan data pada domain frekuensi (JPEG DCT).</li>
+              <li><strong>Steganografi Audio:</strong> Menyisipkan data pada frekuensi di luar batas pendengaran manusia atau teknik *echo hiding*.</li>
+              <li><strong>Steganografi Jaringan:</strong> Memanfaatkan kolom kosong atau opsional pada header protokol TCP/IP.</li>
+            </ul>
+          </div>
+          <div class="intro-grid">
+            <div class="intro-card stego">
+              <div class="intro-card-icon">🔤</div>
+              <h3>Text Stego</h3>
+              <p>Menggunakan format berkas teks, spasi, atau karakter ZWSP. Kapasitas kecil tetapi sangat sulit dicurigai.</p>
+            </div>
+            <div class="intro-card crypto">
+              <div class="intro-card-icon">🖼️</div>
+              <h3>Image Stego</h3>
+              <p>Memodifikasi bit warna piksel. Memiliki kapasitas penyimpanan paling fleksibel dan populer.</p>
+            </div>
+            <div class="intro-card obfusc">
+              <div class="intro-card-icon">🔊</div>
+              <h3>Audio/Video</h3>
+              <p>Menyisipkan data ke dalam amplitudo suara atau bingkai video. Memiliki tingkat kerumitan tinggi.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Simulasi 1 - Text Steganography -->
+      <section class="slide" id="slide-4">
+        <div class="slide-header">
+          <div class="slide-category">Simulasi 1: Steganografi Teks</div>
+          <h2 class="slide-title">Karakter Tak Terlihat (Zero-Width Space)</h2>
+        </div>
+        <div class="slide-content">
+          <div class="slide-text">
+            <p>Karakter <strong>Zero-Width Space</strong> (seperti ZWSP <code>\u200B</code> dan ZWNJ <code>\u200C</code>) adalah karakter Unicode khusus yang tidak memiliki lebar visual. Karakter ini biasa digunakan untuk kontrol pemformatan teks.</p>
+            <ul class="bullet-list">
+              <li>Pesan rahasia dikonversi menjadi biner (0 dan 1).</li>
+              <li>Setiap bit `0` diubah menjadi ZWSP, dan bit `1` diubah menjadi ZWNJ.</li>
+              <li>Biner tak terlihat ini disisipkan di sela-sela karakter kalimat umum. Teks hasil penyisipan tampak 100% identik bagi manusia.</li>
+            </ul>
+          </div>
+          <div class="interactive-card cyber-glow-purple">
+            <div class="cipher-widget">
+              <div class="widget-title">🔤 Demo: Text Stego (ZWSP)</div>
+              
+              <div class="form-group" style="margin-bottom: 0.4rem;">
+                <label for="textPublicInput">Kalimat Umum (Cover):</label>
+                <input type="text" id="textPublicInput" class="input-styled" value="Saya senang belajar hari ini" style="font-size:0.9rem; padding:0.6rem;">
+              </div>
+
+              <div class="form-group" style="margin-bottom: 0.4rem;">
+                <label for="textSecretInput">Kata Rahasia:</label>
+                <input type="text" id="textSecretInput" class="input-styled" value="BOM" style="font-size:0.9rem; padding:0.6rem;" maxlength="8">
+              </div>
+
+              <div style="display:flex; gap:0.5rem; margin-bottom: 0.4rem;">
+                <button class="stego-btn" onclick="encodeTextStego()" style="padding:0.5rem;">Sembunyikan Kata</button>
+                <button class="stego-btn" onclick="decodeTextStego()" style="padding:0.5rem; background:rgba(255,255,255,0.05); border-color:var(--border-color); color:var(--text-primary);">Ekstrak Rahasia</button>
+              </div>
+
+              <div class="form-group">
+                <label>Kalimat Hasil Penyisipan (Coba salin ke Notepad/Pesan):</label>
+                <div class="output-container" style="min-height:50px; padding: 0.6rem; justify-content: flex-start; text-align: left; overflow-x: auto;">
+                  <div id="textStegoOutput" style="font-size: 0.95rem; color: var(--accent-purple); width:100%; word-break:break-all;">(Klik tombol di atas...)</div>
+                </div>
+              </div>
+
+              <div class="stego-explanation" id="textStegoExplanation" style="min-height: 48px; font-size: 0.75rem; border-left-color: var(--accent-purple); padding:0.5rem;">
+                Ketik kalimat penutup dan kata rahasia Anda, lalu klik "Sembunyikan Kata".
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Simulasi 2 - Pixel LSB -->
+      <section class="slide" id="slide-5">
+        <div class="slide-header">
+          <div class="slide-category">Simulasi 2: Steganografi Gambar (Tingkat Piksel)</div>
+          <h2 class="slide-title">Least Significant Bit (LSB) pada Piksel</h2>
+        </div>
+        <div class="slide-content">
+          <div class="slide-text">
+            <p>Piksel pada gambar digital dibentuk oleh komponen warna **Red**, **Green**, dan **Blue** (RGB). Masing-masing memiliki intensitas dari 0 hingga 255 (berukuran 8-bit).</p>
+            <ul class="bullet-list">
+              <li>Bit terakhir (LSB) pada biner komponen warna memiliki pengaruh intensitas warna yang sangat kecil (hanya sebesar $1/255$).</li>
+              <li>Kita mengganti bit LSB warna biru dari 8 piksel berurutan untuk menyembunyikan 8-bit biner dari satu karakter teks ASCII.</li>
+              <li>Perubahan warna piksel sangat halus sehingga mata manusia tidak menyadarinya.</li>
+            </ul>
+          </div>
+          <div class="interactive-card cyber-glow-cyan" style="padding: 1.5rem;">
+            <div class="stego-widget">
+              <div class="widget-title">🖼️ Demo LSB Piksel: Menyisipkan Huruf ke Biner Biru</div>
+              
+              <div class="form-group">
+                <label for="stegoInput">Masukkan Karakter (1 Karakter):</label>
+                <input type="text" id="stegoInput" class="input-styled" maxlength="1" value="A" placeholder="Contoh: A">
+              </div>
+
+              <div class="pixel-grid-container">
+                <label>Representasi Piksel RGB (Mata Manusia melihat warna sama):</label>
+                <div class="pixel-grid" id="pixelGrid">
+                  <!-- Pixel boxes will be generated dynamically by JS -->
+                </div>
+              </div>
+
+              <div class="stego-explanation" id="stegoExplanation" style="min-height: 50px; font-size: 0.8rem;">
+                Karakter 'A' memiliki kode biner <strong>01000001</strong>. Bit-bit ini disisipkan satu per satu ke bit LSB komponen biru piksel di atas.
+              </div>
+
+              <div class="stego-controls">
+                <button class="stego-btn" id="stegoEmbedBtn" onclick="embedStego()">Sembunyikan Huruf</button>
+                <button class="stego-btn" id="stegoExtractBtn" onclick="extractStego()" disabled>Ekstrak Huruf</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Simulasi 3 - Canvas Stego -->
+      <section class="slide" id="slide-6">
+        <div class="slide-header">
+          <div class="slide-category">Simulasi 3: Steganografi Gambar (Tingkat Gambar)</div>
+          <h2 class="slide-title">Menyembunyikan Kata & Deteksi Footprint</h2>
+        </div>
+        <div class="slide-content">
+          <div class="slide-text">
+            <p>Untuk menyembunyikan pesan berupa kata atau kalimat penuh, bit-bit data disebar ke seluruh kanal warna RGB piksel-piksel gambar secara berurutan.</p>
+            <ul class="bullet-list">
+              <li><strong>Penyembunyian Massal:</strong> Biner pesan disebar merata di LSB warna merah, hijau, dan biru secara bergantian.</li>
+              <li><strong>Analisis Footprint:</strong> Karena warna cover dan stego terlihat identik, kita memerlukan visualisasi khusus untuk melihat piksel mana saja yang telah berubah.</li>
+              <li>Bagian *Amplified Diff* menyalakan piksel yang dimodifikasi dengan warna cyan terang, menunjukkan footprint data rahasia.</li>
+            </ul>
+          </div>
+          <div class="interactive-card cyber-glow-pink" style="padding: 1.5rem;">
+            <div class="stego-widget">
+              <div class="widget-title">🌀 Demo Canvas: Menyembunyikan Kata dalam Gambar</div>
+              
+              <div class="form-group">
+                <label for="stegoImgInput">Masukkan Kata Rahasia:</label>
+                <input type="text" id="stegoImgInput" class="input-styled" value="RAHASIA" placeholder="Ketik kata rahasia di sini...">
+              </div>
+
+              <div style="display: flex; justify-content: space-around; gap: 0.5rem; margin: 0.4rem 0;">
+                <div style="text-align: center;">
+                  <div style="font-size: 0.7rem; color: var(--text-secondary); margin-bottom: 0.2rem;">Cover (Original)</div>
+                  <canvas id="canvasCover" width="80" height="80" style="border: 1px solid var(--border-color); border-radius: 6px; width: 70px; height: 70px; image-rendering: pixelated;"></canvas>
+                </div>
+                <div style="text-align: center;">
+                  <div style="font-size: 0.7rem; color: var(--text-secondary); margin-bottom: 0.2rem;">Stego (Berisi Pesan)</div>
+                  <canvas id="canvasStego" width="80" height="80" style="border: 1px solid var(--border-color); border-radius: 6px; width: 70px; height: 70px; image-rendering: pixelated;"></canvas>
+                </div>
+                <div style="text-align: center;">
+                  <div style="font-size: 0.7rem; color: var(--text-secondary); margin-bottom: 0.2rem;">Amplified Diff</div>
+                  <canvas id="canvasDiff" width="80" height="80" style="border: 1px solid var(--border-color); border-radius: 6px; width: 70px; height: 70px; image-rendering: pixelated; background: #000;"></canvas>
+                </div>
+              </div>
+
+              <div class="stego-explanation" id="stegoImgExplanation" style="border-left-color: var(--accent-pink); min-height: 80px; font-size: 0.78rem;">
+                Masukkan kata rahasia lalu klik 'Sembunyikan' untuk menyisipkan pesan ke dalam gambar Cover.
+              </div>
+
+              <div class="stego-controls">
+                <button class="stego-btn" id="stegoImgEmbedBtn" onclick="embedWordInImage()" style="background: rgba(236, 72, 153, 0.1); border-color: var(--accent-pink); color: var(--accent-pink);">Sembunyikan</button>
+                <button class="stego-btn" id="stegoImgExtractBtn" onclick="extractWordFromImage()" disabled>Ekstrak</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Steganalisis -->
+      <section class="slide" id="slide-7">
+        <div class="slide-header">
+          <div class="slide-category">Steganalisis</div>
+          <h2 class="slide-title">Steganalisis: Mendeteksi Steganografi</h2>
+        </div>
+        <div class="slide-content">
+          <div class="slide-text">
+            <p>Steganalisis adalah seni dan ilmu untuk **mendeteksi keberadaan pesan tersembunyi** di dalam media digital. Tujuannya adalah membedakan antara media bersih (*clean*) dan media pembawa pesan (*stego*).</p>
+            <ul class="bullet-list">
+              <li><strong>Analisis Visual (Bit-Plane Slicing):</strong> Memisahkan gambar menjadi 8 bidang bit individual. Biasanya, bidang bit terakhir (LSB) dari gambar asli memiliki noise alami, tetapi jika diisi data rahasia, polanya akan tampak terlalu teratur atau memiliki struktur visual yang aneh.</li>
+              <li><strong>Analisis Statistik:</strong> Memeriksa histogram warna. Penyisipan LSB cenderung menyeimbangkan rasio piksel bernilai ganjil dan genap (misal: 254 dan 255), menciptakan anomali statistik.</li>
+              <li><strong>Uji Chi-Square:</strong> Tes matematika untuk membandingkan distribusi teoritis frekuensi warna piksel dengan distribusi aktual gambar stego.</li>
+              <li><strong>Stego Destruction (Penghancuran):</strong> Sengaja mengompresi ulang gambar (misal dari BMP ke JPEG), mengubah resolusi, atau menambahkan sedikit noise acak untuk merusak integritas pesan tersembunyi.</li>
+            </ul>
+          </div>
+          <div class="interactive-card cyber-glow-pink" style="justify-content: center; gap: 1rem;">
+            <h3 style="color: var(--accent-pink); font-weight:600;">Metode Steganalisis Populer</h3>
+            <table class="comparison-table" style="font-size:0.85rem;">
+              <thead>
+                <tr>
+                  <th style="padding: 0.5rem; color: var(--accent-pink); background: rgba(255, 0, 127, 0.1);">Metode</th>
+                  <th style="padding: 0.5rem; color: var(--accent-pink); background: rgba(255, 0, 127, 0.1);">Prinsip Kerja</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding: 0.5rem;">Visual Attack</td>
+                  <td style="padding: 0.5rem;">Memeriksa keanehan visual pada bitplane LSB (biasanya LSB tampak seperti noise murni).</td>
+                </tr>
+                <tr>
+                  <td style="padding: 0.5rem;">Histogram Attack</td>
+                  <td style="padding: 0.5rem;">Menganalisis anomali pasangan nilai piksel (Pair of Values) ganjil-genap setelah modifikasi LSB.</td>
+                </tr>
+                <tr>
+                  <td style="padding: 0.5rem;">Machine Learning</td>
+                  <td style="padding: 0.5rem;">Melatih model klasifikasi (SVM/CNN) untuk mendeteksi deviasi fitur statistik gambar stego.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Kesimpulan & Penutup -->
+      <section class="slide title-slide" id="slide-8">
+        <div class="slide-category">Kesimpulan</div>
+        <h1 style="font-size: 3.2rem; background: linear-gradient(135deg, #ffffff 40%, var(--accent-cyan) 80%, var(--accent-purple) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Keamanan & Masa Depan Steganografi</h1>
+        <p style="margin-bottom: 2rem; font-size:1.15rem;">Steganografi memegang peran krusial dalam pertahanan data digital berlapis, namun juga menghadirkan tantangan keamanan baru.</p>
+        
+        <div class="intro-grid" style="text-align: left; max-width: 1000px; margin-bottom: 2.5rem;">
+          <div class="intro-card" style="border-top: 3px solid var(--accent-purple); padding:1.2rem;">
+            <h4>Digital Watermarking</h4>
+            <p>Penerapan komersial steganografi untuk menyisipkan informasi kepemilikan cipta (copyright) yang tidak merusak karya seni digital.</p>
+          </div>
+          <div class="intro-card" style="border-top: 3px solid var(--accent-cyan); padding:1.2rem;">
+            <h4>Printer Tracking</h4>
+            <p>Printer laser modern menyisipkan titik-titik kuning kecil tak terlihat di setiap kertas untuk merekam nomor seri printer dan waktu pencetakan demi mencegah pemalsuan.</p>
+          </div>
+          <div class="intro-card" style="border-top: 3px solid var(--accent-pink); padding:1.2rem;">
+            <h4>Pencitraan Medis</h4>
+            <p>Menyisipkan data riwayat medis pasien secara tersembunyi ke dalam berkas gambar rontgen atau MRI guna menjaga kerahasiaan data dan mencegah tertukarnya catatan medis.</p>
+          </div>
+        </div>
+
+        <h3 style="color: var(--accent-cyan); font-weight: 600; font-size: 1.5rem;">Terima Kasih! Ada Pertanyaan?</h3>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Controls Bar -->
+  <footer class="controls-bar">
+    <div class="controls-left">
+      <div class="logo">SecSlides</div>
+      <div class="slide-number"><span id="currentSlideNum">1</span> / <span id="totalSlidesNum">8</span></div>
+    </div>
+    
+    <div class="controls-middle">
+      <button class="nav-btn" id="prevBtn" onclick="prevSlide()" aria-label="Slide sebelumnya">←</button>
+      <button class="nav-btn" id="nextBtn" onclick="nextSlide()" aria-label="Slide selanjutnya">→</button>
+    </div>
+
+    <div class="keyboard-help">
+      <span>Gunakan tombol</span>
+      <span class="key-cap">←</span>
+      <span class="key-cap">→</span>
+      <span>atau</span>
+      <span class="key-cap">Space</span>
+      <span>di keyboard</span>
+    </div>
+  </footer>
+
+  <script src="app.js?v=1.2"></script>
+</body>
+</html>
